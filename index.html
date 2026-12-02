@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0A2118">
+<meta name="description" content="Entregue com o BRLS e receba na hora: vagas de entrega, suas entregas, seus ganhos. Pagamento travado antes, liberado pelo código na porta.">
+<title>Entregas · BRLS</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cab">
+  <span class="marca" id="marca"></span>
+  <div class="cab-txt"><b>Entregas</b><small>BRLS · receba na hora</small></div>
+  <span id="conta" class="chip" hidden></span>
+</header>
+<nav id="abas" class="abas" aria-label="Seções"></nav>
+<main id="corpo" aria-live="polite"></main>
+<script src="src/vendor/ethers.umd.min.js"></script>
+<script type="module" src="src/inicio.js"></script>
+</body>
+</html>
