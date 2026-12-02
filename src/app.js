@@ -25,8 +25,8 @@ const S = { aba: "vagas", conta: localStorage.getItem(CHAVE + "conta") || null, 
 const guardar = (k, v) => { try { localStorage.setItem(CHAVE + k, v); } catch { /* ok */ } };
 
 // Dentro da Caixa Forte o app recebe o endereço pela ponte BRLS (só leitura).
+let pai = null; // origem da Caixa Forte, quando o app abre dentro dela
 if (window.parent !== window) {
-  let pai = null;
   const ola = setInterval(() => window.parent.postMessage({ brls: 1, tipo: "ola" }, "*"), 1000);
   setTimeout(() => clearInterval(ola), 15_000);
   window.addEventListener("message", (ev) => {
@@ -211,6 +211,14 @@ function desenhar() {
 }
 
 document.addEventListener("click", (ev) => {
+  // Dentro da Caixa Forte, "abrir na carteira" troca para o app BRLS já na entrega certa (sem sair do app)
+  const link = ev.target.closest("a[href*='?trabalho=']");
+  if (link && pai) {
+    ev.preventDefault();
+    const id = new URL(link.href).searchParams.get("trabalho");
+    window.parent.postMessage({ brls: 1, tipo: "abrir-app", app: "brls", trabalho: id }, pai);
+    return;
+  }
   const a = ev.target.closest("[data-aba]");
   if (a) { S.aba = a.dataset.aba; desenhar(); window.scrollTo(0, 0); return; }
   const v = ev.target.closest("[data-veiculo]");
