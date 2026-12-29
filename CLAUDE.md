@@ -9,3 +9,5 @@ App da rede BRLS (dono: Robert). As regras do ecossistema estão no `CLAUDE.md` 
 5. Todo pedido passa por `src/rede-educada.js` (cópia do xBRL). `src/rede-ponte.js` é o primeiro import (APK com Tor), garantido por `src/inicio.js`. Vagas atualizam a cada 60 s, com a tela aberta.
 6. Identidade "Cédula viva" (`estilo.css`, tokens iguais aos do xBRL). Português simples; texto de fora sempre por `esc()`.
 7. Antes de publicar: `npm test` verde.
+
+**Perguntar a uma IA** (pedido do dono, 26/12/2026): o texto de `src/resumo-ia.js` é fixo, tem no máximo 1.500 letras e nunca leva endereço, saldo, chave ou palavras. Mudou uma regra ou função citada ali, atualize o texto. Mudou uma tela, atualize a imagem em `docs/telas/` (só dados inventados).
